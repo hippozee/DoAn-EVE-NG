@@ -73,3 +73,17 @@ Mỗi ảnh cần caption: test/node/lệnh hoặc màn hình, thời điểm c�
 | [T15](tests/T15_REBOOT_2026-11-10.md) | Uptime/nhật ký sau reboot và timestamp mới trên ba thẻ; một lần reboot SERVER-ZABBIX, chưa reboot cả topology |
 
 Các ảnh có thể chứa phần ứng dụng khác ngoài lab; chỉ dùng phần liên quan sau khi kiểm tra và che thông tin không cần thiết. Không đưa nguyên ảnh nền trò chuyện/giao dịch vào repo hoặc báo cáo.
+
+## Đối chiếu ngoại tuyến 03/12/2026
+
+Nguồn đối chiếu là commit `e86d05a4892dc88620b10f9652bc0714b67a2a4b`. Kết quả dưới đây áp dụng cho cấu trúc tệp và số liệu đã lưu.
+
+| Minh chứng | Kết quả đối chiếu | Giới hạn |
+| --- | --- | --- |
+| [Topology Git](../DoAn_HQ_BR1_BR2.unl) | 3 router, 2 máy chủ, 3 VPCS, 0 switch. Các interface tham chiếu network ID có trong tệp. Tất cả node có cờ config 0. | Chưa bao phủ bản lab 7 VLAN. |
+| [Biên bản VLAN/WAN](../Bien_ban_kiem_thu_EVE_NG.md) | HQ 11/12, BR1 21/22/23, BR2 31/32. Hai phép thử ngắt WAN ghi nhận chuyển qua nhánh kia và quay về đường chính. | Cần đo thời gian gián đoạn và số gói mất theo từng lượt từ máy trạm. |
+| [Log xuất T10](../evidence/ai/2026-11-10/observations.csv) | 12 lượt ghi, 36 dòng theo router. RTT BR1 107,667 ms xuất hiện 3 dòng, có 2 trạng thái đầu vào/điểm phân biệt và cùng một lần tác động. | `report_time_utc` là giờ ghi báo cáo. Hai cờ trạng thái 1 lúc 07:32:36 UTC ở BR1/BR2 chưa có nhãn độc lập để phân loại báo đúng/báo nhầm. |
+| [T12](tests/T12_ICMP_BR1_2026-11-10.md) và [T15](tests/T15_REBOOT_2026-11-10.md) | Một chuỗi mất ICMP rồi phục hồi. Một lần reboot SERVER-ZABBIX có dữ liệu mới. | Cần giữ tách biệt ca quy tắc ICMP và ca tự khởi động với đánh giá chất lượng Isolation Forest. |
+| [Flow IDS](tests/Flow_IDS_CICIDS2017_2026-11-25.md) | Tính lại từ ma trận. Thứ Năm có 249.509 vector, precision 4,01%, recall 2,33%, F1 0,0295. Thứ Sáu có 399.485 vector, precision 98,86%, recall 62,97%, F1 0,7694. | Xác nhận số học của benchmark. 48.001 luồng tấn công bị bỏ sót thứ Sáu. Chưa tái huấn luyện và chưa có ma trận trên luồng lab. |
+
+Khi gắn bằng chứng mới, ghi phiên bản EVE-NG topology và cấu hình, Test ID, thời gian lấy mẫu và thời gian ghi log riêng, nguồn/đích và đường dẫn tệp. Mỗi ca chỉ đóng khi kết quả khớp tiêu chí trong [ma trận kiểm thử](TEST_PLAN.md).

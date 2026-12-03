@@ -2,7 +2,9 @@
 
 Mô phỏng mạng nhiều cơ sở trên EVE-NG, dùng Debian 12 + FRRouting để định tuyến OSPF, kết nối BR1–BR2 qua giao diện WireGuard và giám sát bằng Zabbix. Phần AI thử nghiệm dùng Isolation Forest để phát hiện độ trễ khác thường.
 
-**Mốc kiểm thử mới nhất: 13/11/2026, giờ Việt Nam.** Xem [biên bản kiểm thử](Bien_ban_kiem_thu_EVE_NG.md) để đối chiếu kết quả trên lab.
+**Mốc thực nghiệm mạng 13/11/2026.** [Biên bản lab](Bien_ban_kiem_thu_EVE_NG.md) ghi kết quả phân đoạn VLAN, hai ca chuyển tuyến khi ngắt riêng WAN của BR1 và BR2, đối chứng QoS 5/5 và ưu tiên 7/3.
+
+**Mốc benchmark Flow IDS 25/11/2026.** [Biên bản Random Forest](docs/tests/Flow_IDS_CICIDS2017_2026-11-25.md) ghi kết quả từ CSV CICIDS2017 và hai chỉ số đã gửi lên Zabbix. Recall xác thực thứ Năm là 2,33% và kiểm thử thứ Sáu là 62,97%. Luồng lab trực tiếp còn chờ xác minh.
 
 **Đọc tiến độ ngày 10/11:** [Tiến độ 10/11 — thẻ AI, graph RTT và đồng bộ giờ](docs/PROGRESS_2026-11-10.md). Mốc này bổ sung và thay thế các trạng thái cũ tương ứng trong hồ sơ 09/11.
 
@@ -35,7 +37,7 @@ Mô phỏng mạng nhiều cơ sở trên EVE-NG, dùng Debian 12 + FRRouting đ
 
 | Nhóm | Nguồn |
 |---|---|
-| Topology EVE-NG | [DoAn_HQ_BR1_BR2.unl](DoAn_HQ_BR1_BR2.unl) |
+| Topology EVE-NG đã lưu | [DoAn_HQ_BR1_BR2.unl](DoAn_HQ_BR1_BR2.unl), 8 node và 0 switch. Dùng đối chiếu snapshot, cần bản xuất riêng để tái lập lab 7 VLAN. |
 | FRR HQ / BR2 | [HQ_FRR.txt](HQ_FRR.txt), [BR2_FRR.txt](BR2_FRR.txt) |
 | FRR BR1 và bản ghi terminal | [BR1.txt](BR1.txt), cần tách phần cấu hình khỏi log và ký tự điều khiển trước khi dùng |
 | Snapshot interface, route, OSPF | [HQ_CHECK.txt](HQ_CHECK.txt), [BR1_check.txt](BR1_check.txt), [BR2_CHECK.txt](BR2_CHECK.txt) |
@@ -50,4 +52,4 @@ Các snapshot không phải cấu hình lấy trực tiếp từ lab ngày 09/11
 
 Đã sao lưu mã AI/units/requirements và log T10. Phần bàn giao còn cần bản export của topology mở rộng, cấu hình khởi động tương ứng và minh chứng cho báo cáo, slide. Bản `.unl` liệt kê ở trên là bản đã lưu trong kho. Cần đối chiếu với topology đang chạy trước khi dùng để tái tạo lab.
 
-Biên bản ngày 13/11 đã ghi nhận kết quả đo QoS theo chiều chi nhánh về HQ, kiểm tra chuyển tuyến khi ngắt riêng từng WAN chính và demo AI khi tăng RTT hoặc mất phản hồi ICMP. Thời gian hội tụ và độ chính xác của mô hình AI vẫn cần phép đo riêng.
+Biên bản ngày 13/11 đã ghi nhận kết quả đo QoS theo chiều chi nhánh về HQ, kiểm tra chuyển tuyến khi ngắt riêng từng WAN chính và demo AI khi tăng RTT hoặc mất phản hồi ICMP. [Kế hoạch kiểm thử](docs/TEST_PLAN.md) tách mất WireGuard BR1–BR2 (T05/T06) khỏi mất WAN từng chi nhánh (WAN-BR1/WAN-BR2). Tái lập trên bản lab đã xuất, đo gián đoạn và mất gói từ máy trạm. Các mục còn chờ và kết quả đối chiếu số liệu ngoại tuyến được ghi tại [danh mục minh chứng](docs/EVIDENCE_INDEX.md#đối-chiếu-ngoại-tuyến-03122026).
