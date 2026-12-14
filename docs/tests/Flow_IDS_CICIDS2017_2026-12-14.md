@@ -33,3 +33,8 @@ Bot chiếm **0,37%** số luồng tấn công nhưng chiếm **33/87 lượt b�
 ## Phạm vi áp dụng
 
 Kết quả đo trên các khối giữ riêng trong cùng bộ CICIDS2017. Một số khối có thể thuộc cùng phiên thu gốc vì CSV thiếu mã phiên thu và dấu thời gian. Các khối kiểm thử thiếu mẫu Heartbleed và DoS Slowhttptest. Tỷ lệ trên phiên thu EVE-NG độc lập chưa được đo. Bản Flow IDS đã thử trên SERVER-ZABBIX dùng năm đặc trưng, còn mô hình trong phép đo này cần 48 đặc trưng. [Biên bản ngày 25/11](Flow_IDS_CICIDS2017_2026-11-25.md) · [Nguồn CICIDS2017](https://www.unb.ca/cic/datasets/ids-2017.html)
+
+## Tái lập và đối chiếu
+
+- [Tải gói mã, mô hình và hướng dẫn chạy lại](Random_Forest_CICIDS2017_Kiem_Thu_Theo_Khoi.zip).
+- [Xem số liệu gốc theo từng nhóm tấn công](Flow_IDS_CICIDS2017_2026-12-14.json).
