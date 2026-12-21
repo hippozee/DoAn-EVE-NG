@@ -13,44 +13,72 @@
 
 ## Đối chiếu topology HQ–BR1–BR2 (21/12/2026)
 
-Nguồn thiết kế: [DoAn_HQ_BR1_BR2.unl](../DoAn_HQ_BR1_BR2.unl) trên nhánh `main` (blob `f71135a561fb27bb4e619f079211948b963e6f31`). Bảng dưới đây được đọc trực tiếp từ XML của file nguồn; **không phải kết quả quan sát lab đang chạy**. Lần kiểm tra này chưa truy cập được trang quản trị EVE-NG (không kết nối được từ môi trường kiểm tra; trình duyệt gặp lỗi truy cập). Do đó trạng thái TOPO-01–TOPO-03 là BLOCKED/CHỜ MINH CHỨNG, không phải FAIL của mạng.
+- **Nguồn thiết kế:** [DoAn_HQ_BR1_BR2.unl](../DoAn_HQ_BR1_BR2.unl) trên nhánh `main` (blob `f71135a561fb27bb4e619f079211948b963e6f31`). Kiểm tra cây thư mục nhánh `main` tại thời điểm đối chiếu chỉ thấy một file `.unl` này.
+- **Minh chứng thực tế:** ảnh toàn cảnh EVE-NG Legacy do người vận hành cung cấp ngày 21/12/2026 (đồng hồ trong ảnh 16:04, giờ Việt Nam), có tên thiết bị, network và nhãn cổng; ảnh được cung cấp trong phiên trao đổi, chưa lưu trong repo. Chưa truy cập trực tiếp được console hoặc export XML của lab hiện tại.
+- **Kết luận:** TOPO-01 = MISMATCH (bản lab mở rộng so với XML); TOPO-02 = PARTIAL MATCH (WAN và kết nối server khớp về endpoint, LAN khác); TOPO-03 = PARTIAL/PENDING (đã có ảnh topology; còn thiếu export và kết quả đọc trạng thái runtime). Không coi thay đổi thiết kế LAN là lỗi chức năng khi chưa kiểm thử.
 
-### TOPO-01 — Danh sách thiết bị theo file nguồn
+### TOPO-01 — Danh sách thiết bị
 
-| Thiết bị | Loại / image | Số cổng Ethernet khai báo | Cổng nối mạng trong XML | Lab thực tế |
+| Thiết bị theo XML | Loại / image trong XML | Số cổng Ethernet khai báo | Cổng nối mạng trong XML | Quan sát trên ảnh 21/12 |
 |---|---|---:|---|---|
-| VPC | VPCS (HQ) | 1 | eth0 | Chưa xác minh |
-| R-HQ | QEMU / linux-debian12-frr | 5 | e0, e1, e3 | Chưa xác minh |
-| R-BR1 | QEMU / linux-debian12-frr | 4 | e0, e1, e3 | Chưa xác minh |
-| R-BR2 | QEMU / linux-debian12-frr | 4 | e0, e1, e3 | Chưa xác minh |
-| VPC-BR1 | VPCS | 1 | eth0 | Chưa xác minh |
-| VPC-BR2 | VPCS | 1 | eth0 | Chưa xác minh |
-| SERVER-HQ | QEMU / linux-debian12-frr | 2 | e0, e1 | Chưa xác minh |
-| SERVER-ZABBIX | QEMU / linux-debian12-zabbix | 2 | e0, e1 | Chưa xác minh |
+| VPC | VPCS (HQ) | 1 | eth0 | Không thấy node tên VPC; HQ có SW-HQ và máy phòng ban |
+| R-HQ | QEMU / linux-debian12-frr | 5 | e0, e1, e3 | MATCH tên và cổng nối mạng e0/e1/e3 |
+| R-BR1 | QEMU / linux-debian12-frr | 4 | e0, e1, e3 | MATCH tên và cổng nối mạng e0/e1/e3 |
+| R-BR2 | QEMU / linux-debian12-frr | 4 | e0, e1, e3 | MATCH tên và cổng nối mạng e0/e1/e3 |
+| VPC-BR1 | VPCS | 1 | eth0 | Không thấy tên cũ; thấy BR1-TEST-01:eth0 nối Net-BR1 |
+| VPC-BR2 | VPCS | 1 | eth0 | Không thấy tên cũ; thấy BR2-TEST-01:eth0 nối Net-BR2 |
+| SERVER-HQ | QEMU / linux-debian12-frr | 2 | e0, e1 | MATCH tên và cổng nối mạng e0/e1 |
+| SERVER-ZABBIX | QEMU / linux-debian12-zabbix | 2 | e0, e1 | MATCH tên và cổng nối mạng e0/e1 |
 
-**Tổng theo file:** 8 node (3 router, 3 VPCS, 2 server), 7 network, 16 interface có `network_id`. R-HQ có 5 cổng khai báo nhưng e2/e4 không xuất hiện trong danh sách interface nối mạng; R-BR1 và R-BR2 mỗi router có 4 cổng khai báo nhưng e2 không xuất hiện. Điều này chỉ phản ánh XML, chưa chứng minh trạng thái cổng trong hệ điều hành.
+**Tổng theo XML:** 8 node (3 router, 3 VPCS, 2 server), 7 network, 16 interface có `network_id`. R-HQ có e2/e4 và R-BR1/R-BR2 có e2 không xuất hiện trong interface nối mạng của XML. **Tổng quan sát trên ảnh:** 24 node (3 router, 2 server, 3 node tên SW, 2 máy TEST và 14 máy phòng ban), 39 cổng endpoint có đường nối, 12 cloud network hiển thị và 2 đường nối router trực tiếp. Tăng 16 node và 23 cổng có kết nối quan sát được. Không thể xác nhận template/image, số NIC cấp phát hoặc danh tính node (ID/UUID) bằng ảnh; không khẳng định các máy TEST là VPC cũ đã đổi tên.
+
+| Thiết bị chỉ thấy trong ảnh | Cổng nối quan sát được |
+|---|---|
+| SW-HQ | e0, e3, e5 |
+| SW-BR1 | e0, e1, e2, e3 |
+| SW-BR2 | e0, e1, e2 |
+| BR1-TEST-01, BR2-TEST-01 | eth0 trên mỗi máy |
+| HQ-IT-01, HQ-IT-02, HQ-NV-01, HQ-NV-02 | eth0 trên mỗi máy |
+| BR1-KD-01, BR1-KD-02, BR1-KT-01, BR1-KT-02, BR1-KTH-01, BR1-KTH-02 | eth0 trên mỗi máy |
+| BR2-KD-01, BR2-KD-02, BR2-KHO-01, BR2-KHO-02 | eth0 trên mỗi máy |
 
 ### TOPO-02 — Đối chiếu liên kết và cổng
 
-| Network ID | Tên / loại | Endpoint theo file nguồn | Lab thực tế |
+| Network ID trong XML | Tên / loại trong XML | Endpoint theo XML | Endpoint quan sát trên ảnh | Kết quả |
+|---|---|---|---|---|
+| 1 | Net-R-BR1iface_1 / bridge (ẩn) | R-HQ:e1 ↔ R-BR1:e1 | R-HQ:e1 ↔ R-BR1:e1 | MATCH endpoint |
+| 3 | Net-R-HQiface_3 / bridge (ẩn) | R-HQ:e3 ↔ R-BR2:e1 | R-HQ:e3 ↔ R-BR2:e1 | MATCH endpoint |
+| 5 | Net- HQ / bridge | R-HQ:e0; VPC:eth0; SERVER-HQ:e0; SERVER-ZABBIX:e0 | Net-HQ: R-HQ:e0; SERVER-HQ:e0; SERVER-ZABBIX:e0; SW-HQ:e0 | MISMATCH: SW-HQ thay vị trí kết nối VPC |
+| 6 | Net- BR1 / bridge | R-BR1:e0; VPC-BR1:eth0 | Net-BR1: R-BR1:e0; BR1-TEST-01:eth0; SW-BR1:e0 | MISMATCH: tên máy test và bổ sung SW |
+| 7 | Net -BR2 / bridge | R-BR2:e0; VPC-BR2:eth0 | Net-BR2: R-BR2:e0; BR2-TEST-01:eth0; SW-BR2:e0 | MISMATCH: tên máy test và bổ sung SW |
+| 8 | Net-Internet / pnet0 | SERVER-HQ:e1; SERVER-ZABBIX:e1 | Net-Internet: SERVER-HQ:e1; SERVER-ZABBIX:e1 | MATCH endpoint |
+| 9 | Net-ISP / bridge | R-BR1:e3 ↔ R-BR2:e3 | Net-ISP: R-BR1:e3; R-BR2:e3 | MATCH endpoint |
+
+Các ID network, loại bridge/pnet0 hiện tại chỉ có thể xác nhận sau khi export lab. Các kết luận MATCH ở trên chỉ áp dụng cho nhãn cổng và endpoint trong sơ đồ; không chứng minh link đang up, OSPF, WireGuard hoặc forwarding.
+
+#### LAN phòng ban bổ sung — chưa có trong XML
+
+| Site | Network label quan sát | Cổng node SW | Hai máy trạm và cổng |
 |---|---|---|---|
-| 1 | Net-R-BR1iface_1 / bridge (ẩn) | R-HQ:e1 ↔ R-BR1:e1 | Chưa xác minh |
-| 3 | Net-R-HQiface_3 / bridge (ẩn) | R-HQ:e3 ↔ R-BR2:e1 | Chưa xác minh |
-| 5 | Net- HQ / bridge | R-HQ:e0; VPC:eth0; SERVER-HQ:e0; SERVER-ZABBIX:e0 | Chưa xác minh |
-| 6 | Net- BR1 / bridge | R-BR1:e0 ↔ VPC-BR1:eth0 | Chưa xác minh |
-| 7 | Net -BR2 / bridge | R-BR2:e0 ↔ VPC-BR2:eth0 | Chưa xác minh |
-| 8 | Net-Internet / pnet0 | SERVER-HQ:e1; SERVER-ZABBIX:e1 | Chưa xác minh |
-| 9 | Net-ISP / bridge | R-BR1:e3 ↔ R-BR2:e3 | Chưa xác minh |
+| HQ | VLAN11-IT | SW-HQ:e3 | HQ-IT-01:eth0; HQ-IT-02:eth0 |
+| HQ | VLAN12-NV | SW-HQ:e5 | HQ-NV-01:eth0; HQ-NV-02:eth0 |
+| BR1 | VLAN21-KD | SW-BR1:e1 | BR1-KD-01:eth0; BR1-KD-02:eth0 |
+| BR1 | VLAN22-KT | SW-BR1:e2 | BR1-KT-01:eth0; BR1-KT-02:eth0 |
+| BR1 | VLAN23-KTH | SW-BR1:e3 | BR1-KTH-01:eth0; BR1-KTH-02:eth0 |
+| BR2 | VLAN31-KD | SW-BR2:e1 | BR2-KD-01:eth0; BR2-KD-02:eth0 |
+| BR2 | VLAN32-KHO | SW-BR2:e2 | BR2-KHO-01:eth0; BR2-KHO-02:eth0 |
 
-Kiểm tra tĩnh XML: các `network_id` được tham chiếu đều có khai báo network; các liên kết WAN tạo tam giác HQ–BR1–BR2. Không coi liên kết được khai báo là bằng chứng link up, tunnel WireGuard hoạt động hay lưu lượng đã đi đúng đường. Các đoạn bridge nhiều endpoint là mạng chung, không phải các đường point-to-point riêng lẻ.
+Tên network gợi ý phân đoạn VLAN, nhưng chưa chứng minh VLAN tagging, access/trunk, PVID, gateway, subnet hay cách định tuyến liên VLAN.
 
-### TOPO-03 — Minh chứng cần thu trên lab đang chạy
+### TOPO-03 — Minh chứng cần thu và đồng bộ
 
-- [ ] Export lab hiện tại (.unl hoặc ZIP) hoặc chụp toàn cảnh topology với nhãn cổng; ghi tên lab, thời điểm và trạng thái node.
-- [ ] So sánh node, image, số cổng và endpoint của từng network với hai bảng; ghi mọi khác biệt (kể cả network ẩn).
-- [ ] Kiểm tra mapping cổng EVE `e0/e1/e3` sang interface Linux bằng thông tin NIC/MAC và `ip -br link`, `ip -br a`; không suy đoán tên ensX từ thứ tự EVE.
-- [ ] Thu `ip route`, `vtysh -c "show ip ospf neighbor"` và `wg show` ở các node liên quan; không thay đổi cấu hình trong bước đối chiếu.
-- [ ] Ghi kết quả MATCH/MISMATCH cho từng hàng và đường dẫn minh chứng, rồi cập nhật T01–T04 nếu đủ dữ liệu theo tiêu chí riêng của từng test.
+- [x] Quan sát ảnh toàn cảnh topology có nhãn thiết bị và cổng (21/12/2026); so sánh endpoint nhìn thấy và ghi MATCH/MISMATCH.
+- [ ] Export lab hiện tại (.unl hoặc ZIP) để xác minh ID/UUID, image, template, cấu hình NIC, loại và ID network (kể cả network ẩn); đồng bộ file nguồn sau khi kiểm tra và có bản backup.
+- [ ] Kiểm tra trạng thái node và mapping cổng EVE sang interface Linux bằng thông tin NIC/MAC, `ip -br link`, `ip -br a`; không suy đoán tên ensX từ thứ tự EVE.
+- [ ] Trên các node SW, xác minh cơ chế chuyển mạch thực tế (nếu Linux bridge, dùng `bridge link`, `bridge vlan show`; nếu router/L3 thì thu địa chỉ và bảng định tuyến). Đối chiếu gateway/subnet, VLAN/tagged/untagged và chính sách liên phòng ban theo cấu hình.
+- [ ] Thu `ip route`, `vtysh -c "show ip ospf neighbor"` và `wg show` ở node liên quan; chưa thay đổi cấu hình trong bước đối chiếu.
+- [ ] Bổ sung test ping giữa 2 máy cùng phòng ban, ping gateway, kiểm tra cho phép/chặn liên phòng ban và liên site từ đúng máy trạm, ghi địa chỉ nguồn/đích và kết quả thực tế. Chỉ đánh dấu PASS khi có bằng chứng và ma trận quyền.
+- [ ] Gắn minh chứng export/log/screenshot đã loại bỏ thông tin cá nhân vào repo; cập nhật T01–T04 và T07 nếu đủ dữ liệu theo từng tiêu chí.
 
 Không thay đổi trạng thái các lần thử T01–T15 đã ghi nhận trước đó khi chưa thu được minh chứng mới.
 
