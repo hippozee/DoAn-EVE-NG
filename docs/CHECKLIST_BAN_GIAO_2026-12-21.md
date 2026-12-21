@@ -6,18 +6,20 @@ Cập nhật: 21/12/2026 (giờ Việt Nam)
 
 Mục đích: cho phép tiếp tục đồ án bằng tài khoản ChatGPT/Codex khác. Các trạng thái dưới đây là mốc bàn giao; cập nhật lại sau mỗi phiên kiểm thử.
 
+**Tiến độ sau lần kiểm thử trực tiếp ngày 21/12:** [PROGRESS_2026-12-21_LIVE.md](PROGRESS_2026-12-21_LIVE.md). Đọc tệp này để xem kết quả mới, các mục đạt một phần và lỗi phát hiện; bản Word là mốc bàn giao ban đầu.
+
 ## A. Tóm tắt tình trạng
 - [x] Đã truy cập trực tiếp giao diện Chrome và topology EVE-NG đang mở: HQ, BR1, BR2; 24 node; 7 mạng được đặt tên VLAN phòng ban (11, 12, 21, 22, 23, 31, 32).
 - [x] Báo cáo hiện có bản Word 83 trang gồm 5 chương, kết luận và phụ lục kiểm thử.
 - [x] Đã mở bảng Configured Nodes trên lab thực: router và các SW dùng Linux Debian 12 FRR; máy trạm VPCS; SERVER-ZABBIX có image Debian 12 Zabbix. Đây là cấu hình khai báo, chưa chứng minh forwarding.
-- [ ] Đã mở console R-HQ đến màn hình login; cần người vận hành đăng nhập để đọc cấu hình hiệu lực và chạy lại kiểm thử. Không coi topology hiển thị là chứng minh chức năng.
+- [x] Người vận hành đã đăng nhập console ba router, ba switch và hai server. Đã đọc cấu hình hiệu lực và thử ping/firewall trong phạm vi ghi tại biên bản tiến độ; không coi topology hiển thị là chứng minh mọi chức năng.
 - [ ] Bản UNL trong repo ghi 8 node, khác lab đang mở. Commit 48efc3a cập nhật ảnh topology, không phải UNL mới.
 
 ## B. Hạ tầng, định tuyến và dự phòng (ưu tiên cao)
 - [ ] B1 — Xuất và sao lưu UNL/ZIP lab mới, kiểm tra 24 node, 7 VLAN phòng ban, image/template, network và mapping cổng; lưu cấu hình khởi động đã loại bỏ bí mật. (TOPO-03)
 - [ ] B2 — Đọc trạng thái node, IP/mask/gateway, interface/MAC và bảng tuyến; xác minh cấu hình VLAN, access/trunk hoặc cơ chế bridge thực tế tại 3 site. (T01–T02)
 - [ ] B3 — Ping cùng phòng ban, gateway, liên VLAN và liên site theo quyền cho phép; lưu nguồn/đích và kết quả. (T01–T02, T07)
-- [ ] B4 — Xác nhận OSPF neighbor FULL, next-hop và tuyến hiệu lực; đối chiếu tuyến BR1–BR2 qua wg0, handshake và bộ đếm tăng khi có lưu lượng. (T01, T03–T04)
+- [x] B4 — Xác nhận OSPF neighbor FULL, next-hop và tuyến hiệu lực; đối chiếu tuyến BR1–BR2 qua wg0, handshake và bộ đếm tăng khi có lưu lượng. (T01, T03–T04; PASS baseline, không phải failover)
 - [ ] B5 — Đo failover riêng WAN BR1 và WAN BR2: ping liên tục, mốc lỗi, gói mất, thời gian gián đoạn, next-hop trước/trong/sau phục hồi. Có minh chứng chức năng ngày 13/11, thiếu đo định lượng.
 - [ ] B6 — Thử mất đường hầm BR1–BR2, kiểm chứng tuyến qua HQ và hoàn tác. Đây là ca riêng, không thay thế bằng thử mất WAN chính. (T05–T06)
 - [ ] B7 — Kiểm tra firewall theo ma trận nguồn, đích, dịch vụ cho phép/chặn; ghi bộ đếm quy tắc. Có biên bản ca chặn BR2→BR1 và BR1→Server HQ; thiếu ma trận đầy đủ. (T07)
