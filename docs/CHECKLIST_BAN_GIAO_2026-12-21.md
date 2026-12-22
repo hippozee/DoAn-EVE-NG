@@ -44,7 +44,7 @@ Mục đích: cho phép tiếp tục đồ án bằng tài khoản ChatGPT/Codex
 - [ ] E3 — Chỉ sau khi kiểm chứng tương thích, nghiệm thu chuỗi thu–tạo đặc trưng–suy luận–công bố Zabbix bằng bản 48 đặc trưng. Sao lưu trước thay đổi và có phương án quay lại.
 
 ## F. Báo cáo, repo và bảo vệ
-- [ ] F1 — Cập nhật Chương 5 và phụ lục sau khi có log và kết quả thực nghiệm; phân biệt minh chứng cũ với phiên mới.
+- [x] F1 — Đã cập nhật Chương 5, Bảng 5.1 và Phụ lục A trong bản Word riêng ngày 22/12, tách kết quả thực nghiệm khỏi benchmark. Xem [minh chứng](tests/FAILOVER_2026-12-22.md). Phần rà soát dàn trang còn ở F2.
 - [ ] F2 — Bổ sung sơ đồ mới, ảnh dashboard, bảng địa chỉ và cấu hình; rà soát định dạng theo mẫu trường.
 - [ ] F3 — Đồng bộ repo với bản lab, cấu hình đã làm sạch, mã mô-đun, hướng dẫn dựng lại và minh chứng; thử nhập lại lab trong môi trường sạch nếu khả thi.
 - [ ] F4 — Hoàn thiện slide bảo vệ, kịch bản demo và câu hỏi phản biện.
