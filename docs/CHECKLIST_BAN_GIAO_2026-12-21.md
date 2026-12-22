@@ -1,6 +1,6 @@
 # CHECKLIST BÀN GIAO ĐỒ ÁN EVE-NG
 
-Cập nhật: 21/12/2026 (giờ Việt Nam)
+Cập nhật: 22/12/2026 (giờ Việt Nam)
 
 Đề tài: Thiết kế và mô phỏng hệ thống mạng đa chi nhánh tích hợp giám sát và đảm bảo khả năng dự phòng.
 
@@ -20,8 +20,8 @@ Mục đích: cho phép tiếp tục đồ án bằng tài khoản ChatGPT/Codex
 - [ ] B2 — Đọc trạng thái node, IP/mask/gateway, interface/MAC và bảng tuyến; xác minh cấu hình VLAN, access/trunk hoặc cơ chế bridge thực tế tại 3 site. (T01–T02)
 - [ ] B3 — Ping cùng phòng ban, gateway, liên VLAN và liên site theo quyền cho phép; lưu nguồn/đích và kết quả. (T01–T02, T07)
 - [x] B4 — Xác nhận OSPF neighbor FULL, next-hop và tuyến hiệu lực; đối chiếu tuyến BR1–BR2 qua wg0, handshake và bộ đếm tăng khi có lưu lượng. (T01, T03–T04; PASS baseline, không phải failover)
-- [ ] B5 — Đo failover riêng WAN BR1 và WAN BR2: ping liên tục, mốc lỗi, gói mất, thời gian gián đoạn, next-hop trước/trong/sau phục hồi. Có minh chứng chức năng ngày 13/11, thiếu đo định lượng.
-- [ ] B6 — Thử mất đường hầm BR1–BR2, kiểm chứng tuyến qua HQ và hoàn tác. Đây là ca riêng, không thay thế bằng thử mất WAN chính. (T05–T06)
+- [x] B5 — Mất WAN BR1 và BR2 riêng rẽ, chuyển qua wg0, nhận 248/248 và 247/247 gói, khôi phục OSPF và tuyến chính. Xem [biên bản 22/12](tests/FAILOVER_2026-12-22.md).
+- [x] B6 — Ngắt wg0 BR1, đi qua HQ, nhận 244/244 gói giữa gateway VLAN, sau đó trở lại wg0. Xem [biên bản 22/12](tests/FAILOVER_2026-12-22.md) (T05–T06).
 - [ ] B7 — Kiểm tra firewall theo ma trận nguồn, đích, dịch vụ cho phép/chặn; ghi bộ đếm quy tắc. Có biên bản ca chặn BR2→BR1 và BR1→Server HQ; thiếu ma trận đầy đủ. (T07)
 
 ## C. QoS
@@ -51,7 +51,7 @@ Mục đích: cho phép tiếp tục đồ án bằng tài khoản ChatGPT/Codex
 
 ## G. Cách tiếp tục bằng tài khoản khác
 1. Đọc README.md, docs/CODEX_CONTEXT.md, docs/TEST_PLAN.md và Bien_ban_kiem_thu_EVE_NG.md trong repo hippozee/DoAn-EVE-NG. Đọc thêm bản báo cáo mới nhất nếu có quyền truy cập.
-2. Bắt đầu từ B1–B4 (sao lưu và kiểm tra chỉ đọc); sau đó B5–B7, C1, D1–D4, E1–E3 và F1–F4. Không tự cho rằng mục chưa kiểm thử là đã đạt.
+2. Bắt đầu từ B1–B4 (sao lưu và kiểm tra chỉ đọc); sau đó B7, C1, D1–D4, E1–E3 và F1–F4. Không tự cho rằng mục chưa kiểm thử là đã đạt.
 3. Trước khi tạo lỗi hoặc sửa cấu hình: chốt đúng interface/path, lưu baseline, phương án phục hồi và console quản trị độc lập; xác nhận với người vận hành trước khi làm gián đoạn. Không thử hai lỗi đồng thời trong một ca lỗi đơn.
 4. Mỗi test lưu Run ID, Test ID, giờ UTC+7, phiên bản, nguồn/đích, baseline, tác động, kỳ vọng, kết quả, phục hồi, log/ảnh và PASS/FAIL/PENDING. Chỉ đổi dấu kiểm khi có minh chứng.
 5. Không commit mật khẩu, API token, private key WireGuard, session token, credentials.json hoặc bản log chứa bí mật. Tài khoản khác cần quyền GitHub và quyền truy cập lab riêng nếu muốn thao tác; repo không tự cấp quyền đó.
