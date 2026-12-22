@@ -90,10 +90,10 @@ Không thay đổi trạng thái các lần thử T01–T15 đã ghi nhận trư
 | T02 | ICMP HQ/BR1/BR2 | Giá trị mới, ping=1; ghi loss và RTT | Đã thấy ảnh 09/11; chưa có chuỗi CSV |
 | T03 | BR1↔BR2 ưu tiên wg0 | ip route get và traceroute/traffic tại hai đầu; route qua wg0 | Có route snapshot; chưa đủ phép đo lưu lượng |
 | T04 | Xác nhận tunnel | wg show có handshake mới và counters tăng khi truyền thử | Chưa có minh chứng trong bộ docs |
-| T05 | Mất đường trực tiếp BR1–BR2 | Tạo lỗi có kiểm soát sau khi xác định interface; ghi next-hop trước/sau, packet loss, thời gian phục hồi qua HQ | Chờ thực hiện và log |
-| T06 | Phục hồi đường trực tiếp | Hoàn tác chính thay đổi T05; route quay lại như thiết kế, traffic ổn định | Chờ |
+| T05 | Mất đường trực tiếp BR1–BR2 | Tạo lỗi có kiểm soát sau khi xác định interface; ghi next-hop trước/sau, packet loss, thời gian phục hồi qua HQ | Đạt giữa hai gateway qua HQ, 244/244 phản hồi. Xem [biên bản 22/12](tests/FAILOVER_2026-12-22.md). |
+| T06 | Phục hồi đường trực tiếp | Hoàn tác chính thay đổi T05; route quay lại như thiết kế, traffic ổn định | Đạt, tuyến trở lại wg0 và mỗi router có 2 láng giềng Full. Xem [biên bản 22/12](tests/FAILOVER_2026-12-22.md). |
 | T07 | Chính sách BR→HQ | Từ máy thuộc LAN chi nhánh, thử đúng dịch vụ cho phép/bị chặn; ghi firewall counters | Chờ ruleset và ma trận quyền |
-| T08 | QoS khi có tải | Hai luồng cạnh tranh có nhãn/DSCP rõ; đo throughput, RTT, loss trước/sau | Chờ cấu hình và kết quả đọc được |
+| T08 | QoS khi có tải | Hai luồng cạnh tranh có nhãn/DSCP rõ; đo throughput, RTT, loss trước/sau | [Đã đo UDP 5/5 và 7/3 ngày 13/11](../Bien_ban_kiem_thu_EVE_NG.md). Còn thiếu lần đo lại kèm log iPerf và bộ đếm từng lớp |
 | T09 | AI đủ mẫu bình thường | Mỗi host đủ mẫu, có điểm mô hình, ghi tỷ lệ cảnh báo nhầm trên tập khỏe | Đã đủ mẫu/có score; chưa đo cảnh báo nhầm |
 | T10 | RTT tăng có kiểm soát | Gây độ trễ trên đúng đường Zabbix đo; lưu thời điểm, RTT và score trước/trong/sau | Đạt chức năng trong một lần thử BR1 ngày 10/11; xem [kết quả](tests/T10_RTT_BR1_2026-11-10.md), chưa đánh giá độ chính xác |
 | T11 | Mất gói | Gây loss có kiểm soát trên đường đo; kiểm tra nhánh quy tắc, không gọi là phát hiện ML | Chờ |
