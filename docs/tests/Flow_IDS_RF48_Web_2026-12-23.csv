@@ -1,0 +1,7 @@
+sample,model,tp,fn,fp,tn,web_tp,web_total
+common,RF5,47026,341,262,200995,21,320
+common,RF5 + Web,47311,56,262,200995,305,320
+common,RF48,47317,50,115,201142,317,320
+common,RF48 + Web,47320,47,211,201046,320,320
+boundary,RF48,31932,61,212,121572,134,139
+boundary,RF48 + Web,31936,57,258,121526,138,139
