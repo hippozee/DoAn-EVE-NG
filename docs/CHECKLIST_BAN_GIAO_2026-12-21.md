@@ -1,6 +1,6 @@
 # CHECKLIST BÀN GIAO ĐỒ ÁN EVE-NG
 
-Cập nhật: 22/12/2026 (giờ Việt Nam)
+Cập nhật: 23/12/2026 (giờ Việt Nam)
 
 Đề tài: Thiết kế và mô phỏng hệ thống mạng đa chi nhánh tích hợp giám sát và đảm bảo khả năng dự phòng.
 
@@ -40,6 +40,8 @@ Mục đích: cho phép tiếp tục đồ án bằng tài khoản ChatGPT/Codex
 - [x] Benchmark CICIDS2017 bản 48 đặc trưng: 333.996 bản ghi kiểm thử giữ riêng theo khối; recall 99,85%, precision 99,68%, FPR 0,068%. Đây là benchmark, không phải điểm trên EVE-NG.
 - [x] Bản 5 đặc trưng đã thử tích hợp 3 luồng HTTP bình thường tại HQ, Zabbix nhận số liệu. Chưa có mẫu lớp tấn công nên không tính được recall.
 - [x] Ngày 22/12 đã [chấm lại hai mô hình và thử 6 luồng HTTP cục bộ](tests/Flow_IDS_RECHECK_2026-12-22.md). Bản 5 đặc trưng trên SERVER-ZABBIX đạt recall 62,97% và precision 98,86% trên tập thứ Sáu. Phiên HTTP mới có 0/6 báo nhầm, chưa gửi Zabbix.
+- [x] [Tối ưu RF 5 cột ngày 23/12](tests/Flow_IDS_RF5_2026-12-23.md). Thay hai cột, đạt recall/precision 99,28%/99,45% theo khối và 93,69%/94,16% khi huấn luyện theo ngày. Còn yếu ở nhóm Web Attack (21/320). Chưa thay bản chạy trên máy chủ.
+- [ ] Bản 5 cột mới cần xuất đúng cửa sổ TCP ban đầu chiều đi và cổng đích. Kiểm tra trên phiên lab độc lập trước khi cân nhắc triển khai.
 - [ ] E1 — Đã kiểm tra thứ tự cột và ngưỡng hai bản. Đầu ra hiện có 5 cột. Còn cần bộ trích xuất 48 đặc trưng và xác minh đơn vị, chiều, cách phân luồng trên dữ liệu lab.
 - [ ] E2 — Thu phiên lab độc lập có nhãn bình thường và bất thường/tấn công trong môi trường mô phỏng được phép; đánh giá với mô hình/ngưỡng cố định, báo cáo số mẫu, ma trận nhầm lẫn, chỉ số theo nhóm và giới hạn.
 - [ ] E3 — Chỉ sau khi kiểm chứng tương thích, nghiệm thu chuỗi thu–tạo đặc trưng–suy luận–công bố Zabbix bằng bản 48 đặc trưng. Sao lưu trước thay đổi và có phương án quay lại.
