@@ -1,0 +1,137 @@
+{
+  "pilot": {
+    "n": 1000,
+    "base": {
+      "tp": 100,
+      "tn": 900,
+      "fp": 0,
+      "fn": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "fpr": 0.0
+    },
+    "full": {
+      "tp": 100,
+      "tn": 900,
+      "fp": 0,
+      "fn": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "fpr": 0.0
+    },
+    "seconds": 0.1591407,
+    "per_second": 6283.747652234783,
+    "cpu_seconds": 0.15625,
+    "max_rss_mib": 195.66015625,
+    "p50_p95_p99_ms": [
+      0.12695,
+      0.363705,
+      0.4596239999999997
+    ]
+  },
+  "test": {
+    "n": 100000,
+    "base": {
+      "tp": 9979,
+      "tn": 89946,
+      "fp": 54,
+      "fn": 21,
+      "recall": 0.9979,
+      "precision": 0.9946177613874215,
+      "f1": 0.9962561773074428,
+      "accuracy": 0.99925,
+      "fpr": 0.0006
+    },
+    "full": {
+      "tp": 9993,
+      "tn": 89892,
+      "fp": 108,
+      "fn": 7,
+      "recall": 0.9993,
+      "precision": 0.9893079893079894,
+      "f1": 0.994278891597433,
+      "accuracy": 0.99885,
+      "fpr": 0.0012
+    },
+    "seconds": 12.8543287,
+    "per_second": 7779.480541834907,
+    "cpu_seconds": 12.828125,
+    "max_rss_mib": 196.22265625,
+    "p50_p95_p99_ms": [
+      0.0948,
+      0.3286,
+      0.4717
+    ]
+  },
+  "classes": {
+    "BENIGN": {
+      "n": 90000,
+      "base_alert": 54,
+      "alerts": 108
+    },
+    "Bot": {
+      "n": 109,
+      "base_alert": 103,
+      "alerts": 109
+    },
+    "DDoS": {
+      "n": 3916,
+      "base_alert": 3912,
+      "alerts": 3912
+    },
+    "DoS GoldenEye": {
+      "n": 326,
+      "base_alert": 324,
+      "alerts": 324
+    },
+    "DoS Hulk": {
+      "n": 4467,
+      "base_alert": 4466,
+      "alerts": 4466
+    },
+    "DoS slowloris": {
+      "n": 172,
+      "base_alert": 172,
+      "alerts": 172
+    },
+    "FTP-Patator": {
+      "n": 197,
+      "base_alert": 194,
+      "alerts": 197
+    },
+    "Infiltration": {
+      "n": 4,
+      "base_alert": 2,
+      "alerts": 4
+    },
+    "PortScan": {
+      "n": 398,
+      "base_alert": 398,
+      "alerts": 398
+    },
+    "SSH-Patator": {
+      "n": 182,
+      "base_alert": 180,
+      "alerts": 182
+    },
+    "Web Attack - Brute Force": {
+      "n": 122,
+      "base_alert": 121,
+      "alerts": 122
+    },
+    "Web Attack - Sql Injection": {
+      "n": 7,
+      "base_alert": 7,
+      "alerts": 7
+    },
+    "Web Attack - XSS": {
+      "n": 100,
+      "base_alert": 100,
+      "alerts": 100
+    }
+  }
+}

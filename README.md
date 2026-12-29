@@ -2,7 +2,9 @@
 
 Mô phỏng mạng nhiều cơ sở trên EVE-NG, dùng Debian 12 + FRRouting để định tuyến OSPF, kết nối BR1–BR2 qua giao diện WireGuard và giám sát bằng Zabbix. Phần AI thử nghiệm dùng Isolation Forest để phát hiện độ trễ khác thường.
 
-**Mốc kiểm thử mới nhất: 13/11/2026, giờ Việt Nam.** Xem [biên bản kiểm thử](Bien_ban_kiem_thu_EVE_NG.md) để đối chiếu kết quả trên lab.
+**Kiểm thử RF48 ngày 29/12/2026.** [Biên bản, gói minh chứng và cách đọc bộ đếm Zabbix](docs/tests/RF48_2026-12-29/README.md). Mô hình đã xử lý 100.000 mẫu có nhãn ngoại tuyến. Trên SERVER-HQ, phép thử riêng gồm 1.000 kết nối HTTP và 16 kết nối chẩn đoán. Bộ thu v4 có lỗi đếm dư khi đóng TCP.
+
+**Mốc kiểm thử mạng ngày 13/11/2026, giờ Việt Nam.** Xem [biên bản kiểm thử](Bien_ban_kiem_thu_EVE_NG.md) để đối chiếu kết quả trên lab.
 
 **Đọc tiến độ ngày 10/11:** [Tiến độ 10/11 — thẻ AI, graph RTT và đồng bộ giờ](docs/PROGRESS_2026-11-10.md). Mốc này bổ sung và thay thế các trạng thái cũ tương ứng trong hồ sơ 09/11.
 

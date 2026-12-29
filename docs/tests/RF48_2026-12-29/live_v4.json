@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-29",
+  "description": "Read from lab console and Zabbix. HTTP trial only. Preflight and diagnostic excluded.",
+  "service": "rf48-hq",
+  "interface": "ens3",
+  "version_before": "v4",
+  "status_start": 1798474703,
+  "initial_before_preflight": {
+    "flows": 12,
+    "alerts": 0
+  },
+  "start_epoch": 1798529731,
+  "file_mtime": 1798529938,
+  "before": {
+    "ts": 1798529674,
+    "flows": 18,
+    "alerts": 1,
+    "drops": 0,
+    "rejected": 0,
+    "end_tcp": 17,
+    "idle": 17,
+    "single_skipped": 16,
+    "pending": 0,
+    "packets": 171
+  },
+  "after": {
+    "ts": 1798530014,
+    "flows": 1358,
+    "alerts": 1,
+    "drops": 0,
+    "rejected": 0,
+    "end_tcp": 1017,
+    "idle": 1010,
+    "single_skipped": 669,
+    "pending": 0,
+    "packets": 10512
+  },
+  "zabbix_at_end": {
+    "flows": 1358,
+    "alerts": 1,
+    "drops": 0
+  },
+  "requests": 1000,
+  "per_second_cap": 5,
+  "http_200_new_connection_each": {
+    "652": 250,
+    "930": 250,
+    "1126": 250,
+    "1343": 250
+  },
+  "http_ms_nearest_rank": {
+    "p50": 1.659,
+    "p95": 2.502,
+    "p99": 3.406,
+    "max": 14.778
+  },
+  "diagnostic": {
+    "connections": 16,
+    "packets": 165,
+    "dropped": 0,
+    "one_final_ack": 11,
+    "two_final_acks": 5,
+    "records": 21
+  },
+  "zabbix_after_diagnostic": {
+    "flows": 1379,
+    "alerts": 1,
+    "drops": 0
+  },
+  "count_trace": {
+    "before": 18,
+    "http_records": 1340,
+    "http_connections": 1000,
+    "diagnostic_records": 21,
+    "diagnostic_connections": 16,
+    "extra_records": 345
+  }
+}

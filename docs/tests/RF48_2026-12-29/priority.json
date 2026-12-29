@@ -1,0 +1,122 @@
+{
+  "sample": {
+    "branches": {
+      "extra_21": {
+        "normal": 1,
+        "attack": 3
+      },
+      "extra_22": {
+        "normal": 4,
+        "attack": 2
+      },
+      "extra_444": {
+        "normal": 0,
+        "attack": 2
+      },
+      "extra_8080": {
+        "normal": 0,
+        "attack": 5
+      },
+      "extra_short": {
+        "normal": 6,
+        "attack": 1
+      },
+      "no_alert": {
+        "normal": 89892,
+        "attack": 7
+      },
+      "rf48": {
+        "normal": 54,
+        "attack": 9979
+      },
+      "web": {
+        "normal": 43,
+        "attack": 1
+      }
+    },
+    "first_queue": {
+      "tp": 9992,
+      "fp": 65,
+      "tn": 89935,
+      "fn": 8,
+      "precision": 0.993536840011932,
+      "recall": 0.9992,
+      "f1": 0.9963603729371292,
+      "fpr": 0.0007222222222222222
+    },
+    "combined": {
+      "tp": 9993,
+      "fp": 108,
+      "tn": 89892,
+      "fn": 7,
+      "precision": 0.9893079893079894,
+      "recall": 0.9993,
+      "f1": 0.994278891597433,
+      "fpr": 0.0012
+    },
+    "reviews_by_label": {
+      "BENIGN": 43,
+      "Web Attack - Brute Force": 1
+    }
+  },
+  "boundary": {
+    "branches": {
+      "extra_21": {
+        "normal": 2,
+        "attack": 0
+      },
+      "extra_22": {
+        "normal": 5,
+        "attack": 2
+      },
+      "extra_444": {
+        "normal": 2,
+        "attack": 0
+      },
+      "extra_8080": {
+        "normal": 0,
+        "attack": 5
+      },
+      "extra_short": {
+        "normal": 34,
+        "attack": 27
+      },
+      "no_alert": {
+        "normal": 121483,
+        "attack": 23
+      },
+      "rf48": {
+        "normal": 212,
+        "attack": 31932
+      },
+      "web": {
+        "normal": 46,
+        "attack": 4
+      }
+    },
+    "first_queue": {
+      "tp": 31966,
+      "fp": 255,
+      "tn": 121529,
+      "fn": 27,
+      "precision": 0.9920859067068061,
+      "recall": 0.9991560653893039,
+      "f1": 0.9956084342978166,
+      "fpr": 0.0020938711160743612
+    },
+    "combined": {
+      "tp": 31970,
+      "fp": 301,
+      "tn": 121483,
+      "fn": 23,
+      "precision": 0.9906727402311672,
+      "recall": 0.9992810927390366,
+      "f1": 0.9949582970247728,
+      "fpr": 0.0024715890428956186
+    },
+    "reviews_by_label": {
+      "BENIGN": 46,
+      "Web Attack - XSS": 4
+    }
+  }
+}
